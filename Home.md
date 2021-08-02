@@ -22,9 +22,15 @@ MedBot can be installed from its source code or by docker images. For more infor
 
 # Contributing
 
-If you have an idea for improving MedBot, or even if you want medicine or lab test information, which is not supported in MedBot yet, do not hesitate. Create an issue in GitHub. MedBot needs an open-source contribution. The more features it has, the more skillful it becomes!
+If you have an idea for improving MedBot, or even if you want medicine or lab test information, which is not supported in MedBot yet, do not hesitate. Create an issue in GitHub. :heart:
+
+MedBot needs an open-source contribution. The more features it has, the more skillful it becomes! 
 
 # Credits
-A list of medicines information has been collected from [Drugs.com](https://www.drugs.com/) and [MedlinePlus](https://medlineplus.gov/druginformation.html). We're appreciating their teams for producing great medicines information.
+Our chatbot gets its power from the [Rasa](https://rasa.com/) engine. We are thankful to their team, for their contribution to open-source society. :heart_eyes:
 
-A list of lab tests information has been collected from [Lab tests online](https://labtestsonline.org/) and [MedlinePlus](https://medlineplus.gov/lab-tests/). We're appreciating their teams for producing great lab tests information.
+Our autocorrect component in the chatbot is based on [autocorrect](https://github.com/filyp/autocorrect), which medical and Persian dictionaries are added to it. We are thankful to their team, for their contribution to open-source society. :star_struck:
+
+A list of medicines information has been collected from [Drugs.com](https://www.drugs.com/) and [MedlinePlus](https://medlineplus.gov/druginformation.html). We're appreciating their teams for producing great medicines information. :hugs:
+
+A list of lab tests information has been collected from [Lab tests online](https://labtestsonline.org/) and [MedlinePlus](https://medlineplus.gov/lab-tests/). We're appreciating their teams for producing great lab tests information. :hugs:
