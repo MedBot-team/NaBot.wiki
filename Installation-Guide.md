@@ -6,3 +6,4 @@ For more information, please read the following documents:
 
 * [Install MedBot from source code](https://github.com/arezae/chatbot/wiki/Install-from-source-code)
 * Install MedBot by docker
+* Build your docker image
