@@ -1,0 +1,8 @@
+# MedBot Installation Guide
+
+MedBot can be installed from its source code or by docker images. 
+
+For more information, please read the following documents:
+
+* Install MedBot from source code
+* Install MedBot by docker
