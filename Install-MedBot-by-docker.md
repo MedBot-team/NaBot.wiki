@@ -13,7 +13,7 @@ $ cat docker-compose.yml
 
 services:
   rasa:
-    image: alirazmdideh/medbot_server:latest
+    image: medbot/medbot_server:latest
     container_name: chatbot-server
     restart: always
     ports:
@@ -26,7 +26,7 @@ services:
       - .env
     command: [$TOKEN]
   app:
-    image: alirazmdideh/action_server:latest
+    image: medbot/action_server:latest
     container_name: action-server
     restart: always
     volumes:
