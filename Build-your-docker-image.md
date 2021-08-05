@@ -21,13 +21,12 @@ production/
 │   └── docker
 └── rasa-server
     ├── autocorrect
-    │   └── data
     ├── docker
     └── rasa
         ├── data
-        ├── models
         └── tests
 ```
+
 In the rest of the document, we will build separated images for actions and rasa and then run them together.
 
 ### **Genrate token**
@@ -43,15 +42,37 @@ TOKEN=SOME_RANDOM_STRING
 
 ### **Choose your Dockerfile**
 
-2. Copy your desired Dockerfile from the docker directory. Default Dockerfile is Dockerfile-Slim.
+2. Default Dockerfile is Slim-based. But you can choose other Dockerfiles in the `docker` directory. For example for the rasa-based images:
+
 ```
 cp production/rasa-server/docker/Dockerfile-Rasa production/rasa-server/Dockerfile
 cp production/action-server/docker/Dockerfile-Rasa production/action-server/Dockerfile
 ```
 
+### **Review docker-compose file**
+
+3. In the case of using an old version of docker-compose or docker-engine, you might need to add the `version` key, on top of the `docker-compose.yml` file. For example in the case of the `1.25.0` version of `docker-compose`, you need to add `version: "3.7"` or `version: "3"` on top of your docker-compose file like this:
+```
+version: "3.7"
+services:
+  rasa:
+    build:
+      context: ./rasa-server
+      dockerfile: Dockerfile
+      args:
+        - VERSION=v0.1.0
+.
+.
+.
+```
+
+4. Also the version of the **model weights** you want to use, can be assigned by the `VERSION` argument in the docker-compose file. This will download the `VERSION.tar.gz` file from Dropbox while building Docker images.
+
+   Please note that, if you want to use the special version of our bot, you should clone that version alongside assigning the `VERSION` argument in the docker-compose file. you can find out available versions [here](https://github.com/arezae/chatbot/releases)
+
 ### **Build an image**
 
-3. Build a *rasa chatbot and action server* images
+5. Build a *rasa chatbot and action server* images
 
 ```
 docker-compose -f production/docker-compose.yml build
@@ -59,12 +80,12 @@ docker-compose -f production/docker-compose.yml build
 
 ### **Make containers and run images**
 
-4. Run *docker-compose* to start and run the chatbot and its actions together in an isolated environment
+6. Run *docker-compose* to start and run the chatbot and its actions together in an isolated environment
 ```
 docker-compose -f production/docker-compose.yml up -d
 ```
 
-5. Test your chatbot
+7. Test your chatbot
 ```
 curl --location --request POST 'http://localhost:5005/webhooks/rest/webhook' \
 --header 'Content-Type: application/json' \
@@ -92,12 +113,12 @@ curl --location --request GET 'localhost:5005/conversations/default/tracker?toke
 
 ### **Monitor the chatbot**
 
-6. Check for errors and warnings in logs
+8. Check for errors and warnings in logs
 ```
 docker-compose -f production/docker-compose.yml logs -f -t
 ```
 
-7. Monitor a live stream of containers resource usage statistics
+9. Monitor a live stream of containers resource usage statistics
 ```
 docker stats
 ```
@@ -106,7 +127,7 @@ docker stats
 
 ## In removing the chatbot case
 
-8. Stop and remove chatbot containers
+10. Stop and remove chatbot containers
 ```
 docker-compose -f production/docker-compose.yml down
 ```
