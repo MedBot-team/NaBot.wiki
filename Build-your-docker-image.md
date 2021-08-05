@@ -68,7 +68,7 @@ services:
 
 4. Also the version of the **model weights** you want to use, can be assigned by the `VERSION` argument in the docker-compose file. This will download the `VERSION.tar.gz` file from Dropbox while building Docker images.
 
-   Please note that, if you want to use the special version of our bot, you should clone that version alongside assigning the `VERSION` argument in the docker-compose file. you can find out available versions [here](https://github.com/arezae/chatbot/releases)
+   Please note that, if you want to use the special version of our bot, you should clone that version alongside assigning that version as the `VERSION` argument in the docker-compose file. you can find out available versions [here](https://github.com/arezae/chatbot/releases)
 
 ### **Build an image**
 
