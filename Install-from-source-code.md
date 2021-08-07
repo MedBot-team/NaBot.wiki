@@ -87,3 +87,4 @@ curl --location --request POST 'http://localhost:5005/webhooks/rest/webhook' \
     "sender" : "default"
 }'
 ```
+[More examples of sending request to the chatbot](https://github.com/arezae/chatbot/wiki/Test-your-chatbot)
