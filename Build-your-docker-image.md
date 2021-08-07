@@ -84,32 +84,8 @@ docker-compose -f production/docker-compose.yml build
 ```
 docker-compose -f production/docker-compose.yml up -d
 ```
-
-7. Test your chatbot
-```
-curl --location --request POST 'http://localhost:5005/webhooks/rest/webhook' \
---header 'Content-Type: application/json' \
---data-raw '{
-    "message" : "Can you give me dosage information of Abilify?",
-    "sender" : "default"
-}'
-```
-Debug your model. (Use your token instead of SOME_RANDOM_STRING)
-```
-curl --location --request POST 'http://localhost:5005/model/parse?token=SOME_RANDOM_STRING' \
---header 'Content-Type: application/json' \
---data-raw '{
-    "text" : "Can you give me dosage information of Abilify?"
-}'
-```
-Or you can use the following command. (Again, you should use your token instead of SOME_RANDOM_STRING)
-```
-curl --location --request GET 'localhost:5005/conversations/default/tracker?token=SOME_RANDOM_STRING' \
---header 'Content-Type: application/json' \
---data-raw '{
-    "text" : "Can you give me dosage information of Abilify?"
-}'
-```
+### **Test your chatbot**
+7.  with the examples in [Test your chatbot page](https://github.com/arezae/chatbot/wiki/Test-your-chatbot)
 
 ### **Monitor the chatbot**
 
