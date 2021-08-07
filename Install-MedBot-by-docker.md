@@ -45,3 +45,5 @@ networks:
 ```
 docker-compose -f docker-compose.yml up -d
 ```
+
+5. [Test your chatbot](https://github.com/arezae/chatbot/wiki/Test-your-chatbot)
