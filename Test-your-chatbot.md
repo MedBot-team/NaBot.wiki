@@ -3,7 +3,7 @@
 curl --location --request POST 'http://localhost:5005/webhooks/rest/webhook' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-    "message" : "Can you give me dosage information of Abilify?",
+    "message" : "Can you give me dosage information of abilify?",
     "sender" : "default"
 }'
 
@@ -16,7 +16,7 @@ Use your token instead of SOME_RANDOM_STRING.
 curl --location --request POST 'http://localhost:5005/model/parse?token=SOME_RANDOM_STRING' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-    "text" : "Can you give me dosage information of Abilify?"
+    "text" : "Can you give me dosage information of abilify?"
 }'
 
 ```
@@ -25,7 +25,7 @@ curl --location --request POST 'http://localhost:5005/model/parse?token=SOME_RAN
 curl --location --request GET 'localhost:5005/conversations/default/tracker?token=SOME_RANDOM_STRING' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-    "text" : "Can you give me dosage information of Abilify?"
+    "text" : "Can you give me dosage information of abilify?"
 }'
 
 ```
