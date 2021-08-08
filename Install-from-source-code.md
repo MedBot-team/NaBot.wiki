@@ -84,7 +84,7 @@ cd production/action-server/actions
 mkdir logs
 ```
 
-* Create .env file into `action-server` directory, to read database information:
+* Create `.env` file in `action-server` directory, to read database information:
 ```
 $ cat action-server/.env
 MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD
