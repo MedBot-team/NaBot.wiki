@@ -38,10 +38,6 @@ python -m venv rasa_env
 ```
 source virtualenv/bin/activate
 ```
-### Install rasa chatbot requirements
-```
-pip install --no-cache-dir -r production/rasa-server/requirements.txt
-```
 ### Install rasa chatbot server and actions server requirements
 ```
 pip install --no-cache-dir -r production/rasa-server/requirements.txt -r production/action-server/requirements.txt
