@@ -57,7 +57,7 @@ cd production/rasa-server/rasa
 rasa train
 ```
 
-You can also download model weights from [Dropbox](https://www.dropbox.com/s/u1o8s2u96lpt8cv/v0.1.0.tar.gz). 
+You can also download model weights from [Dropbox](https://www.dropbox.com/s/u1o8s2u96lpt8cv/v0.1.0.tar.gz) and then put them into `models` directory. 
 
 ### Run rasa server 
 We are almost done. Now we can run the rasa and actions server.
