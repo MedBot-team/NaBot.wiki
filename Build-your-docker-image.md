@@ -17,10 +17,11 @@ Action-Server will contain actions and datasets, and Rasa-Server will contain th
 production/
 ├── action-server
 │   ├── actions
-│   ├── datasets
 │   └── docker
+├── mysql-server
 └── rasa-server
     ├── autocorrect
+    │   └── data
     ├── docker
     └── rasa
         ├── data
@@ -30,14 +31,26 @@ production/
 In the rest of the document, we will build separated images for actions and rasa and then run them together.
 
 ### **Genrate token**
-1. Generate token for requests authentication. You can do this manually or use the *urandom* device file.
+1. Generate password for MySQL database and token for requests authentication. You can do this manually or use the *urandom* device file.
 ```
-echo TOKEN=$(tr -dc A-Za-z0-9 </dev/urandom | head -c 20) > production/.env
+for i in TOKEN MYSQL_ROOT_PASSWORD; do echo $i=$(tr -dc A-Za-z0-9 </dev/urandom | head -c 20); done > production/.env
 ```
+
+Now add MySQL user, database name, host, and tables name to the `.env` file. For example:
+```
+printf 'SQL_USER=root\nHOST=db\nMYSQL_DATABASE=datasets\nDRUG_TABLE=drugs\nLAB_TABLE=labs' >> production/.env
+```
+
 Check your token:
 ```
 $ cat production/.env
 TOKEN=SOME_RANDOM_STRING
+MYSQL_ROOT_PASSWORD=SOME_RANDOM_STRING
+SQL_USER=root
+HOST=db
+MYSQL_DATABASE=datasets
+DRUG_TABLE=drugs
+LAB_TABLE=labs
 ```
 
 ### **Choose your Dockerfile**
