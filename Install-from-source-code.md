@@ -93,7 +93,7 @@ mkdir logs
 $ cat action-server/.env
 MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD
 SQL_USER=root
-HOST=db
+HOST=localhost
 MYSQL_DATABASE=datasets
 DRUG_TABLE=drugs
 LAB_TABLE=labs
