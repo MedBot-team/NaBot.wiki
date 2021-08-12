@@ -40,7 +40,7 @@ pip install --upgrade pip
 ```
 ### Install rasa chatbot server and actions server requirements
 ```
-pip install --no-cache-dir -r production/rasa-server/requirements.txt -r production/action-server/requirements.txt -r production/streamlit-server/requirements.txt
+pip install --no-cache-dir -r production/rasa-server/requirements.txt -r production/action-server/requirements.txt
 ```
 ### Download Spacy weights 
 ```
@@ -78,7 +78,7 @@ to:
 * Run the Rasa server. If you would like to run the Rasa server with tokens to authenticate requests, You can add `--auth-token YOUR_TOKEN` at the end of the following command
 ```
 cd production/rasa-server/rasa
-mkdir logs
+mkdir -p logs ../autocorrect/data
 rasa run --log-file logs/rasa-server.log --enable-api
 ```
 
@@ -114,6 +114,7 @@ rasa run --log-file logs/action-server.log actions --actions actions
 ```
 
 ### Enjoy chatting with MedBot :hugs:
+* Using curl
 ```
 curl --location --request POST 'http://localhost:5005/webhooks/rest/webhook' \
 --header 'Content-Type: application/json' \
@@ -122,4 +123,41 @@ curl --location --request POST 'http://localhost:5005/webhooks/rest/webhook' \
     "sender" : "default"
 }'
 ```
+
+* Use Streamlit UI
+
+Create `.env` file in the `streamlit` directory:
+```
+$ cat ./production/streamlit-server/streamlit/.env
+RASA_SERVER_URL=http://localhost:5005/webhooks/rest/webhook
+```
+
+Install build dependencies
+```
+python -m venv streamlit
+source streamlit/bin/activate
+pip install --upgrade pip
+```
+
+Install python development packages in the your OS. For example in the Ubuntu case: (x in the following command is your python version. It should be greater than `3.6`
+```
+sudo apt install python3.x-dev build-essential
+```
+
+Install Streamlit:
+```
+pip install --no-cache-dir -r production/streamlit-server/requirements.txt
+```
+
+Run Streamlit UI:
+```
+cd ./production/streamlit-server/streamlit
+streamlit run medbot_ui.py
+```
+
+Open the following URL in your browser
+```
+http://localhost:8501
+```
+
 [More examples of sending a request to the chatbot](https://github.com/arezae/chatbot/wiki/Test-your-chatbot)
