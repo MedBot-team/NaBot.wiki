@@ -30,17 +30,17 @@ In the rest of the document, we will install requirements and then run chatbot a
 ## Install requirements
 ### Create python environment
 ```
-pip install --user --upgrade pip
 pip install --user virtualenv
 python -m venv rasa_env
 ```
 ### Activate your python environment
 ```
-source virtualenv/bin/activate
+source rasa_env/bin/activate
+pip install --upgrade pip
 ```
 ### Install rasa chatbot server and actions server requirements
 ```
-pip install --no-cache-dir -r production/rasa-server/requirements.txt -r production/action-server/requirements.txt
+pip install --no-cache-dir -r production/rasa-server/requirements.txt -r production/action-server/requirements.txt -r production/streamlit-server/requirements.txt
 ```
 ### Download Spacy weights 
 ```
