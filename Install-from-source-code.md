@@ -62,12 +62,15 @@ You can also download model weights from [Dropbox](https://www.dropbox.com/s/u1o
 ### Run rasa server 
 We are almost done. Now we can run the rasa and actions server.
 
-*Change rasa `action_endpoint`:
-Edit `production/rasa-server/rasa/endpoints.yml`. And then change the following line:
+* Change rasa `action_endpoint`:
+  
+  Edit `production/rasa-server/rasa/endpoints.yml` file and then change it to the following line:
 ```
  url: "http://app:5055/webhook"
 ```
+
 to:
+
 ```
  url: "http://localhost:5055/webhook"
 ```
