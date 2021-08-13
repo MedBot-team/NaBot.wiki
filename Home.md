@@ -20,6 +20,11 @@ You can find out a list of medicines, labs, and their information which we're su
 
 MedBot can be installed from its source code or by docker images. For more information, please read our [installation guide document](https://github.com/arezae/chatbot/wiki/Installation-Guide).
 
+# Use chatbot API
+You can communicate with the chatbot API directly. For more information please read the following pages:
+* [API Requests](https://github.com/arezae/chatbot/wiki/API-Request)
+* [Test your chatbot](https://github.com/arezae/chatbot/wiki/Test-your-chatbot)
+
 # Contributing
 
 If you have an idea for improving MedBot, or even if you want medicine or lab test information, which is not supported in MedBot yet, do not hesitate. Create an issue in GitHub. :heart:
