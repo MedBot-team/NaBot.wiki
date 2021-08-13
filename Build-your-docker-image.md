@@ -19,13 +19,16 @@ production/
 │   ├── actions
 │   └── docker
 ├── mysql-server
-└── rasa-server
-    ├── autocorrect
-    │   └── data
-    ├── docker
-    └── rasa
-        ├── data
-        └── tests
+├── rasa-server
+│   ├── autocorrect
+│   ├── docker
+│   └── rasa
+│       ├── data
+│       ├── models
+│       ├── tests
+│       └── train_test_split
+└── streamlit-server
+    └── streamlit
 ```
 
 In the rest of the document, we will build separated images for actions and rasa and then run them together.
@@ -38,7 +41,7 @@ for i in TOKEN MYSQL_ROOT_PASSWORD; do echo $i=$(tr -dc A-Za-z0-9 </dev/urandom 
 
 Now add MySQL user, database name, host, and tables name to the `.env` file. For example:
 ```
-printf 'SQL_USER=root\nHOST=db\nMYSQL_DATABASE=datasets\nDRUG_TABLE=drugs\nLAB_TABLE=labs' >> production/.env
+printf 'RASA_SERVER_URL=http://rasa:5005/webhooks/rest/webhook\nSQL_USER=root\nHOST=db\nMYSQL_DATABASE=datasets\nDRUG_TABLE=drugs\nLAB_TABLE=labs' >> production/.env
 ```
 
 Check your token:
@@ -46,6 +49,7 @@ Check your token:
 $ cat production/.env
 TOKEN=SOME_RANDOM_STRING
 MYSQL_ROOT_PASSWORD=SOME_RANDOM_STRING
+RASA_SERVER_URL=http://rasa:5005/webhooks/rest/webhook
 SQL_USER=root
 HOST=db
 MYSQL_DATABASE=datasets
