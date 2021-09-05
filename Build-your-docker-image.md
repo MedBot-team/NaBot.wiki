@@ -4,7 +4,7 @@
 
 ### **Clone Rasa branch**
 ```
-git clone https://github.com/arezae/chatbot --branch rasa --single-branch --depth 1
+git clone https://github.com/MedBot-team/NaBot --single-branch --depth 1
 ```
 
 ### **Directory tree**
