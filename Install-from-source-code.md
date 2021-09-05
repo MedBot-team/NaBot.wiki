@@ -16,14 +16,21 @@ production/
 ├── action-server
 │   ├── actions
 │   └── docker
-├── mysql-server
-└── rasa-server
-    ├── autocorrect
-    │   └── data
-    ├── docker
-    └── rasa
-        ├── data
-        └── tests
+├── datasets-server
+├── events-server
+├── monitoring-server
+│   └── monitoring_ui
+├── nginx
+├── rasa-server
+│   ├── docker
+│   └── rasa
+│       ├── data
+│       ├── dictionary
+│       ├── domain
+│       ├── tests
+│       └── train_test_split
+└── streamlit-server
+    └── streamlit
 ```
 In the rest of the document, we will install requirements and then run chatbot and action servers.
 
