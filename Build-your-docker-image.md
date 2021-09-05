@@ -18,13 +18,17 @@ production/
 ├── action-server
 │   ├── actions
 │   └── docker
-├── mysql-server
+├── datasets-server
+├── events-server
+├── monitoring-server
+│   └── monitoring_ui
+├── nginx
 ├── rasa-server
-│   ├── autocorrect
 │   ├── docker
 │   └── rasa
 │       ├── data
-│       ├── models
+│       ├── dictionary
+│       ├── domain
 │       ├── tests
 │       └── train_test_split
 └── streamlit-server
@@ -33,28 +37,25 @@ production/
 
 In the rest of the document, we will build separated images for actions and rasa and then run them together.
 
-### **Genrate token**
-1. Generate password for MySQL database and token for requests authentication. You can do this manually or use the *urandom* device file.
-```
-for i in TOKEN MYSQL_ROOT_PASSWORD; do echo $i=$(tr -dc A-Za-z0-9 </dev/urandom | head -c 20); done > production/.env
-```
-
-Now add MySQL user, database name, host, and tables name to the `.env` file. For example:
-```
-printf 'RASA_SERVER_URL=http://rasa:5005/webhooks/rest/webhook\nSQL_USER=root\nHOST=db\nMYSQL_DATABASE=datasets\nDRUG_TABLE=drugs\nLAB_TABLE=labs' >> production/.env
-```
-
-Check your token:
+### **Create .env file**
+Create `.env` file, with this sample
 ```
 $ cat production/.env
-TOKEN=SOME_RANDOM_STRING
-MYSQL_ROOT_PASSWORD=SOME_RANDOM_STRING
+TOKEN=$MY_TOKEN
+MYSQL_DATASETS_ROOT_PASSWORD=$MY_DATASETS_DATABASE_PASSWORD
+MYSQL_EVENTS_ROOT_PASSWORD=$MY_EVENTS_DATABASE_PASSWORD
 RASA_SERVER_URL=http://rasa:5005/webhooks/rest/webhook
 SQL_USER=root
-HOST=db
-MYSQL_DATABASE=datasets
+DATASETS_DB_HOST=db_datasets
+EVENTS_DB_HOST=db_events
+MYSQL_DATASETS_DATABASE=datasets
+MYSQL_EVENTS_DATABASE=rasa
 DRUG_TABLE=drugs
 LAB_TABLE=labs
+ACTION_HOST=app
+TELEGRAM_ACCESS_TOKEN=$MY_TELEGRAM_TOKEN
+TELEGRAM_VERIFY=$MY_TELEGRAM_BOT_ID
+TELEGRAM_WEBHOOK_URL=$MY_API_SERVER_URL/webhooks/telegram/webhook
 ```
 
 ### **Choose your Dockerfile**
