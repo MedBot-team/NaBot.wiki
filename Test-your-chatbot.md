@@ -36,4 +36,4 @@ Open the following URL in your browser:
 localhost:8501
 ```
 
-![MedBot UI](https://user-images.githubusercontent.com/24594649/128654430-b88ba8f1-5568-4fdc-9c8e-6075fc514af8.png)
+![NaBot UI](https://user-images.githubusercontent.com/24594649/128654430-b88ba8f1-5568-4fdc-9c8e-6075fc514af8.png)

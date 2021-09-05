@@ -1,4 +1,4 @@
-# Install MedBot by docker
+# Install NaBot by docker
 
 1. Install [docker-compose](https://docs.docker.com/compose/install/)
 

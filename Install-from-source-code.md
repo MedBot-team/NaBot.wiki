@@ -113,7 +113,7 @@ LAB_TABLE=labs
 rasa run --log-file logs/action-server.log actions --actions actions
 ```
 
-### Enjoy chatting with MedBot :hugs:
+### Enjoy chatting with NaBot :hugs:
 * Using curl
 ```
 curl --location --request POST 'http://localhost:5005/webhooks/rest/webhook' \
