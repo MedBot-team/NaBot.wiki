@@ -2,7 +2,7 @@
 
 We will support more lab tests in future. Please help us with your contribution. :heart:
 
-Some of these lab tests may be known by other names. To get the full list of lab tests with their aka names, please see [this list](https://github.com/arezae/chatbot/blob/rasa/production/rasa-server/rasa/data/synonym_lab.yml). We try to support lab tests with all aka names. But if you find out our chatbot does not support some tests by its other names, please create an issue in our repository.
+Some of these lab tests may be known by other names. To get the full list of lab tests with their aka names, please see [this list](https://github.com/MedBot-team/NaBot/blob/rasa/production/rasa-server/rasa/data/synonym_lab.yml). We try to support lab tests with all aka names. But if you find out our chatbot does not support some tests by its other names, please create an issue in our repository.
 
     - 17-hydroxyprogesterone
     - acetaminophen level
