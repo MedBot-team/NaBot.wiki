@@ -1,13 +1,11 @@
-# Install from source code
-
-## Clone Rasa branch
+# Clone Rasa branch
 ```
 git clone https://github.com/MedBot-team/NaBot --single-branch --depth 1
 ```
 
 ## Directory tree
 
-To run the Rasa chatbot, we need to run actions-server and chatbot-server separately. So we've separated actions, datasets, and the chatbot from each other.
+To run the NaBot, we need to run actions-server and chatbot-server separately. So we've separated actions, datasets, and the chatbot from each other.
 
 Action-Server will contain actions and datasets, and Rasa-Server will contain the chatbot model and its autocorrect component.
 
@@ -34,31 +32,31 @@ production/
 ```
 In the rest of the document, we will install requirements and then run chatbot and action servers.
 
-## Install requirements
-### Create python environment
+# Install requirements
+## Create python environment
 ```
 pip install --user virtualenv
 python -m venv rasa_env
 ```
-### Activate your python environment
+## Activate your python environment
 ```
 source rasa_env/bin/activate
 pip install --upgrade pip
 ```
-### Install rasa chatbot server and actions server requirements
+## Install rasa chatbot server and actions server requirements
 ```
 pip install --no-cache-dir -r production/rasa-server/requirements.txt -r production/action-server/requirements.txt
 ```
-### Download Spacy weights 
+## Download Spacy weights 
 ```
 python -m spacy download en_core_web_md
 ```
-### Download the `autocorrect` module dictionaries. This dictionary consists of English and medical words.
+## Download the `autocorrect` module dictionaries. This dictionary consists of English and medical words.
 ```
 cd production/rasa-server
 python -c "import autocorrect; autocorrect.Speller('en_med')"
 ```
-### Train rasa model :hourglass:
+## Train rasa model :hourglass:
 ```
 cd production/rasa-server/rasa
 rasa train
@@ -66,7 +64,7 @@ rasa train
 
 You can also download model weights from [Dropbox](https://www.dropbox.com/s/u1o8s2u96lpt8cv/v0.1.0.tar.gz) and then put them into `models` directory. 
 
-### Run rasa server 
+## Run rasa server 
 We are almost done. Now we can run the rasa and actions server.
 
 * Change rasa `action_endpoint`:
@@ -89,7 +87,7 @@ mkdir -p logs ../autocorrect/data
 rasa run --log-file logs/rasa-server.log --enable-api
 ```
 
-### Run the MySQL server
+## Run the MySQL server
 * [Install MySQL server](https://dev.mysql.com/doc/mysql-installation-excerpt/8.0/en/installing.html)
 
 * Restoring database from dump files
@@ -97,7 +95,7 @@ rasa run --log-file logs/rasa-server.log --enable-api
  mysql -uroot -p"$MYSQL_ROOT_PASSWORD" datasets < mysql-server/datasets.sql
 ```
 
-### Run the action server
+## Run the action server
 * Create logs directory
 ```
 cd production/action-server/actions
@@ -167,4 +165,4 @@ Open the following URL in your browser
 http://localhost:8501
 ```
 
-[More examples of sending a request to the chatbot](https://github.com/arezae/chatbot/wiki/Test-your-chatbot)
+[More examples of sending a request to the chatbot](https://github.com/MedBot-team/NaBot/wiki/Test-your-chatbot)
