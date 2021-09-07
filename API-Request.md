@@ -1,6 +1,6 @@
 # API requests format
 
-You can communicate with the chatbot API, with the `Post` requests to the following URL:
+You can communicate with the NaBot API, with the `Post` requests to the following URL:
 
 `http://localhost:5005/webhooks/rest/webhook`
 
