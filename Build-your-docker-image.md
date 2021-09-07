@@ -1,8 +1,6 @@
-﻿# Rasa Medical Chatbot
+# Installation guide
 
-## Installation guide
-
-### **Clone Rasa branch**
+## **Clone Rasa branch**
 ```
 git clone https://github.com/MedBot-team/NaBot --single-branch --depth 1
 ```
@@ -37,7 +35,7 @@ production/
 
 In the rest of the document, we will build separated images for actions and rasa and then run them together.
 
-### **Create .env file**
+## **Create .env file**
 Create `.env` file, with this sample
 ```
 $ cat production/.env
@@ -58,7 +56,7 @@ TELEGRAM_VERIFY=$MY_TELEGRAM_BOT_ID
 TELEGRAM_WEBHOOK_URL=$MY_API_SERVER_URL/webhooks/telegram/webhook
 ```
 
-### **Choose your Dockerfile**
+## **Choose your Dockerfile**
 
 2. Default Dockerfile is Slim-based. But you can choose other Dockerfiles in the `docker` directory. For example for the rasa-based images:
 
@@ -86,9 +84,9 @@ services:
 
 4. Also the version of the **model weights** you want to use, can be assigned by the `VERSION` argument in the docker-compose file. This will download the `VERSION.tar.gz` file from Dropbox while building Docker images.
 
-   Please note that, if you want to use the special version of our bot, you should clone that version alongside assigning that version as the `VERSION` argument in the docker-compose file. you can find out available versions [here](https://github.com/arezae/chatbot/releases)
+   Please note that, if you want to use the special version of our bot, you should clone that version alongside assigning that version as the `VERSION` argument in the docker-compose file. you can find out available versions [here](https://github.com/MedBot-team/NaBot/releases)
 
-### **Build an image**
+## **Build an image**
 
 5. Build a *rasa chatbot and action server* images
 
@@ -96,16 +94,16 @@ services:
 docker-compose -f production/docker-compose.yml build
 ```
 
-### **Make containers and run images**
+## **Make containers and run images**
 
 6. Run *docker-compose* to start and run the chatbot and its actions together in an isolated environment
 ```
 docker-compose -f production/docker-compose.yml up -d
 ```
-### **Test your chatbot**
-7.  with the examples in [Test your chatbot page](https://github.com/arezae/chatbot/wiki/Test-your-chatbot)
+## **Test your chatbot**
+7.  with the examples in [Test your chatbot page](https://github.com/MedBot-team/NaBot/wiki/Test-your-chatbot)
 
-### **Monitor the chatbot**
+## **Monitor the chatbot**
 
 8. Check for errors and warnings in logs
 ```
