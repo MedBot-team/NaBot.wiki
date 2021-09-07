@@ -1,6 +1,6 @@
-﻿# Rasa Medical Chatbot
+﻿# NaBot Medical Chatbot
 
-NaBot is a [Rasa-based](https://rasa.com/), smart medical chatbot. It can retrieve medicines and lab tests information for users just by chatting with it.
+NaBot is a smart medical chatbot. It can retrieve medicines and lab tests information for users just by chatting with it.
 
 - Hey, NaBot, can you give me dosage information of Acetaminophen?
 - Of course, I can! :wink:
@@ -11,19 +11,19 @@ We will support more features in the future. But now, we only support medicines 
 
 You can find out a list of medicines, labs, and their information which we're supporting, in the following. 
 
-* [List of medicines in our dataset](https://github.com/arezae/chatbot/wiki/List-of-medicines)
-* [List of lab tests in our dataset](https://github.com/arezae/chatbot/wiki/List-of-lab-test)
-* [List of information about medicines that NaBot supports](https://github.com/arezae/chatbot/wiki/Medicines-information)
-* [List of information about lab tests that NaBot supports](https://github.com/arezae/chatbot/wiki/Lab-tests-information)
+* [List of medicines in our dataset](https://github.com/MedBot-team/NaBot/wiki/List-of-medicines)
+* [List of lab tests in our dataset](https://github.com/MedBot-team/NaBot/wiki/List-of-lab-test)
+* [List of information about medicines that NaBot supports](https://github.com/MedBot-team/NaBot/wiki/Medicines-information)
+* [List of information about lab tests that NaBot supports](https://github.com/MedBot-team/NaBot/wiki/Lab-tests-information)
 
 # Installation Guide
 
-NaBot can be installed from its source code or by docker images. For more information, please read our [installation guide document](https://github.com/arezae/chatbot/wiki/Installation-Guide).
+NaBot can be installed from its source code or by docker images. For more information, please read our [installation guide document](https://github.com/MedBot-team/NaBot/wiki/Installation-Guide).
 
 # Use chatbot API
 You can communicate with the chatbot API directly. For more information please read the following pages:
-* [API Requests](https://github.com/arezae/chatbot/wiki/API-Request)
-* [Test your chatbot](https://github.com/arezae/chatbot/wiki/Test-your-chatbot)
+* [API Requests](https://github.com/MedBot-team/NaBot/wiki/API-Request)
+* [Test your chatbot](https://github.com/MedBot-team/NaBot/wiki/Test-your-chatbot)
 
 # Contributing
 
