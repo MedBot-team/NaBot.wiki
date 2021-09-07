@@ -1,7 +1,7 @@
 # List of medicines which we are supporting 
 We will support more medicines in the future. Please help us with your contribution :heart:
 
-Some of these medicines may be known by other names (Ex. their brand names). To get the full list of medicines with their aka names, please see [this list](https://github.com/arezae/chatbot/blob/rasa/production/rasa-server/rasa/data/synonym_drug.yml). We try to support medicines with all aka names. But if you find out our chatbot does not support some medicines by its other names, please create an issue in our repository.
+Some of these medicines may be known by other names (Ex. their brand names). To get the full list of medicines with their aka names, please see [this list](https://github.com/MedBot-team/NaBot/blob/rasa/production/rasa-server/rasa/data/synonym_drug.yml). We try to support medicines with all aka names. But if you find out our chatbot does not support some medicines by its other names, please create an issue in our repository.
 
     - 1-day
     - 12-hour-nasal
